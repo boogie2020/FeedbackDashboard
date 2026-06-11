@@ -35,6 +35,21 @@ npm run dev
 
 The prototype runs entirely on mock data — **no database or API key required.**
 
+### Login
+
+The dashboard is gated by a simple single-account login (no user-management
+module yet) because it now displays real review data. Credentials come from
+`AUTH_USERNAME` / `AUTH_PASSWORD` (see `.env.example`), defaulting to the shared
+test account if unset:
+
+- **Username:** `yamandoh`
+- **Password:** `280923`
+
+A successful login sets an HMAC-signed, httpOnly session cookie (8-hour expiry);
+[`src/middleware.ts`](src/middleware.ts) redirects all unauthenticated requests
+to `/login`. Use the **Log out** button in the top-right of any page to end the
+session. Set a real `AUTH_SECRET` for any shared deployment.
+
 ## Pages
 
 | Route | Purpose |

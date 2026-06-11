@@ -1,12 +1,17 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
+import { cookies } from "next/headers";
 import { Sidebar } from "@/components/layout/sidebar";
+import { UserMenu } from "@/components/layout/user-menu";
+import { SESSION_COOKIE, verifySessionToken } from "@/lib/auth";
 
 /**
  * Shell shared by all dashboard + settings pages: persistent left sidebar,
  * a compact top bar (with mobile nav), and a scrollable content area.
  */
-export default function AppLayout({ children }: { children: ReactNode }) {
+export default async function AppLayout({ children }: { children: ReactNode }) {
+  const token = (await cookies()).get(SESSION_COOKIE)?.value;
+  const username = (await verifySessionToken(token)) ?? "user";
   return (
     <div className="flex min-h-screen bg-background">
       <Sidebar />
@@ -28,9 +33,7 @@ export default function AppLayout({ children }: { children: ReactNode }) {
             <span className="hidden text-xs text-faint sm:inline">
               Last updated 11 Jun 2026, 09:25
             </span>
-            <span className="flex h-8 w-8 items-center justify-center rounded-full bg-brand-soft text-xs font-semibold text-brand-strong">
-              GM
-            </span>
+            <UserMenu username={username} />
           </div>
         </header>
         <main className="flex-1 px-5 py-6 lg:px-8">
