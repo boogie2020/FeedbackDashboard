@@ -1,0 +1,166 @@
+// Prisma schema for the Hotel Review & Feedback Dashboard.
+//
+// This models the entities described in docs/project_context.md §6. In this
+// milestone the dashboard runs on the in-memory mock-data layer; the schema and
+// seed are provided so a Postgres database can be stood up next:
+//
+//   1. Set DATABASE_URL in .env
+//   2. npx prisma migrate dev --name init
+//   3. npx prisma db seed
+//
+// See docs/project_context.md for the ingestion / analysis roadmap.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum SourceType {
+  google_travel
+  google_business
+  manual_import
+  other
+}
+
+enum ScrapeStatus {
+  idle
+  success
+  failed
+  partial
+}
+
+enum Sentiment {
+  positive
+  neutral
+  negative
+  mixed
+}
+
+enum Urgency {
+  low
+  medium
+  high
+  critical
+}
+
+enum Priority {
+  low
+  medium
+  high
+  critical
+}
+
+enum TaskStatus {
+  new
+  in_review
+  planned
+  in_progress
+  completed
+  ignored
+}
+
+model Hotel {
+  id         String   @id
+  name       String
+  brandGroup String?
+  location   String?
+  active     Boolean  @default(true)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  sources ReviewSource[]
+  reviews Review[]
+  tasks   ImprovementTask[]
+}
+
+model ReviewSource {
+  id           String        @id
+  hotelId      String
+  name         String
+  sourceType   SourceType
+  url          String
+  enabled      Boolean       @default(true)
+  lastScrapedAt DateTime?
+  scrapeStatus ScrapeStatus? @default(idle)
+  scrapeError  String?
+
+  hotel   Hotel    @relation(fields: [hotelId], references: [id], onDelete: Cascade)
+  reviews Review[]
+
+  @@index([hotelId])
+}
+
+model Review {
+  id             String   @id @default(cuid())
+  externalId     String?
+  hotelId        String
+  sourceId       String
+  reviewerName   String?
+  rating         Int
+  language       String?
+  text           String
+  translatedText String?
+  reviewDate     DateTime?
+  scrapedAt      DateTime @default(now())
+  managerResponse String?
+  sourceUrl      String?
+  hasImage       Boolean  @default(false)
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  hotel    Hotel           @relation(fields: [hotelId], references: [id], onDelete: Cascade)
+  source   ReviewSource    @relation(fields: [sourceId], references: [id], onDelete: Cascade)
+  analysis ReviewAnalysis?
+
+  // Reviews this review is cited as evidence for (many-to-many with tasks).
+  evidenceFor ImprovementTask[] @relation("TaskEvidence")
+
+  // Prevent duplicate reviews from repeated scrapes of the same source.
+  @@unique([sourceId, externalId])
+  @@index([hotelId])
+  @@index([reviewDate])
+}
+
+model ReviewAnalysis {
+  id             String    @id @default(cuid())
+  reviewId       String    @unique
+  sentiment      Sentiment
+  sentimentScore Float
+  topics         String[]  // topic taxonomy keys
+  departments    String[]
+  urgency        Urgency
+  summary        String
+  suggestedResponse String?
+  suggestedTasks String[]
+  analyzedAt     DateTime  @default(now())
+
+  review Review @relation(fields: [reviewId], references: [id], onDelete: Cascade)
+}
+
+model ImprovementTask {
+  id            String     @id @default(cuid())
+  hotelId       String
+  title         String
+  description   String
+  department    String
+  topic         String
+  priority      Priority
+  priorityScore Float
+  negativeMentions Int     @default(0)
+  suggestedAction String?
+  expectedImpact String?
+  status        TaskStatus @default(new)
+  ownerName     String?
+  dueDate       DateTime?
+  createdAt     DateTime   @default(now())
+  updatedAt     DateTime   @updatedAt
+
+  hotel    Hotel    @relation(fields: [hotelId], references: [id], onDelete: Cascade)
+  evidence Review[] @relation("TaskEvidence")
+
+  @@index([hotelId])
+}

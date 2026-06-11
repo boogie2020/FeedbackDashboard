@@ -1,0 +1,93 @@
+@import "tailwindcss";
+
+/*
+  Hotel Review & Feedback Dashboard — design tokens.
+  Personality: calm, warm, professional, hospitality-focused.
+  Light theme only (managers scan data; high contrast on soft neutral).
+*/
+
+:root {
+  /* Surfaces */
+  --background: #f6f5f2; /* warm off-white app canvas */
+  --surface: #ffffff; /* cards */
+  --surface-muted: #faf9f6; /* subtle panels */
+  --border: #e7e3dc; /* warm hairline */
+  --border-strong: #d8d2c8;
+
+  /* Text */
+  --foreground: #1f2733; /* slate ink */
+  --muted: #5b6573; /* secondary text */
+  --faint: #8a93a1; /* tertiary text */
+
+  /* Brand — warm hospitality teal */
+  --brand: #0f7268;
+  --brand-strong: #0b5a52;
+  --brand-soft: #e3f1ef;
+
+  /* Semantic */
+  --positive: #15924b;
+  --positive-soft: #e6f4ec;
+  --neutral: #64748b;
+  --neutral-soft: #eef1f5;
+  --negative: #d8453c;
+  --negative-soft: #fbeae9;
+  --warning: #c47d12;
+  --warning-soft: #fbf1de;
+  --critical: #a51f1f;
+  --critical-soft: #f7e3e3;
+  --info: #2563eb;
+  --info-soft: #e7eefc;
+
+  /* Accent for charts */
+  --chart-1: #0f7268;
+  --chart-2: #c47d12;
+  --chart-3: #2563eb;
+  --chart-4: #9333ea;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-muted: var(--surface-muted);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-faint: var(--faint);
+
+  --color-brand: var(--brand);
+  --color-brand-strong: var(--brand-strong);
+  --color-brand-soft: var(--brand-soft);
+
+  --color-positive: var(--positive);
+  --color-positive-soft: var(--positive-soft);
+  --color-neutral: var(--neutral);
+  --color-neutral-soft: var(--neutral-soft);
+  --color-negative: var(--negative);
+  --color-negative-soft: var(--negative-soft);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --color-critical: var(--critical);
+  --color-critical-soft: var(--critical-soft);
+  --color-info: var(--info);
+  --color-info-soft: var(--info-soft);
+
+  --font-sans: var(--font-inter), var(--font-noto-thai), ui-sans-serif, system-ui,
+    sans-serif;
+
+  --radius-card: 14px;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Thin, calm scrollbars for data-dense panels */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-strong) transparent;
+}
