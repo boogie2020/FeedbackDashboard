@@ -5,11 +5,20 @@
  * the UI, and (later) the Prisma-backed API.
  */
 
+/**
+ * Property identifiers. The portfolio covers 4 hotels and 2 restaurants;
+ * the type keeps the historical `HotelId` name because it is referenced
+ * throughout the app, but it identifies any property (see `EntityType`).
+ */
 export type HotelId =
   | "gord-chiangmai"
   | "glyn-chiangmai"
   | "minime-hub"
-  | "minime-home";
+  | "minime-home"
+  | "gord-kitchen"
+  | "glyn-thai-cuisine";
+
+export type EntityType = "hotel" | "restaurant";
 
 export type SourceType =
   | "google_travel"
@@ -68,6 +77,7 @@ export type Department =
 export interface Hotel {
   id: HotelId;
   name: string;
+  entityType: EntityType;
   brandGroup?: string;
   location?: string;
   active: boolean;
@@ -112,6 +122,8 @@ export interface Review {
   managerResponse?: string;
   sourceUrl?: string;
   hasImage?: boolean;
+  /** True when this review came from a real one-off scrape rather than mock data. */
+  isScraped?: boolean;
   analysis: ReviewAnalysis;
 }
 

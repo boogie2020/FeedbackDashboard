@@ -156,6 +156,22 @@ const SEEDS: TaskSeed[] = [
     dueDate: "2026-07-01",
   },
   {
+    id: "t9",
+    hotelId: "gord-kitchen",
+    title: "Speed up weekend brunch service",
+    description:
+      "Guests love the garden brunch but service slows badly at weekend peaks — long waits for mains and missed dishes.",
+    department: "Food & Beverage",
+    topic: "restaurant_food",
+    evidenceReviewIds: ["r046"],
+    suggestedAction:
+      "Add a weekend floor runner, introduce kitchen ticket timers, and cap simultaneous large-party seatings.",
+    expectedImpact: "Shorter waits at peak times and fewer missed dishes.",
+    status: "new",
+    ownerName: "Restaurant Manager",
+    dueDate: "2026-06-27",
+  },
+  {
     id: "t8",
     hotelId: "minime-home",
     title: "Tighten room-type allocation at booking",

@@ -4,8 +4,11 @@ import { TOPIC_LABELS } from "./topics";
 import type { Topic } from "./types";
 
 export const HOTEL_OPTIONS: SelectOption[] = [
-  { value: "all", label: "All Hotels" },
-  ...HOTELS.map((h) => ({ value: h.id, label: h.name })),
+  { value: "all", label: "All Properties" },
+  ...HOTELS.map((h) => ({
+    value: h.id,
+    label: h.entityType === "restaurant" ? `🍽 ${h.name}` : h.name,
+  })),
 ];
 
 export const RANGE_OPTIONS: SelectOption[] = [

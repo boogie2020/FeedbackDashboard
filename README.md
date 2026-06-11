@@ -1,9 +1,16 @@
 # Hotel Review & Feedback Dashboard
 
-A dashboard for hotel managers to monitor guest reviews across four Chiang Mai
-properties — **Gord Chiangmai**, **Glyn Chiangmai**, **Minime Hub**, and
-**Minime Home** — spot recurring issues, and turn feedback into prioritised
+A dashboard for hospitality managers to monitor guest reviews across six Chiang
+Mai properties, spot recurring issues, and turn feedback into prioritised
 improvement tasks.
+
+**Hotels:** Gord Chiangmai · Glyn Chiangmai · Minime Hub · Minime Home
+**Restaurants:** Gord Kitchen · Glyn Chiangmai Thai Cuisine
+
+Each property is a first-class entity (`entityType: hotel | restaurant`) with
+its own review sources, analytics, detail page, and improvement tasks. The
+real Google review URLs for all six are kept in `ReviewTarget_*.txt` at the
+repo root and configured per source in [`src/lib/hotels.ts`](src/lib/hotels.ts).
 
 This repository is **Milestone 1: a working static prototype** built on a typed
 mock-data layer, plus the **Prisma schema, seed, and API route handlers** ready
@@ -59,8 +66,9 @@ src/
   components/         # UI primitives, charts, layout, review card
   lib/
     types.ts          # domain types
-    hotels.ts         # hotels + review sources (mock)
-    reviews.ts        # 44 mock reviews (Thai / English / Chinese) with analysis
+    hotels.ts         # 6 properties (4 hotels + 2 restaurants) + review sources
+    reviews.ts        # 48 mock reviews (Thai / English / Chinese) with analysis
+    reviews-scraped.ts# one-round real reviews pulled from the Google listings
     tasks.ts          # derived improvement tasks
     analytics.ts      # filtering, aggregation, trends, priority scoring
     scraper/          # ReviewScraper abstraction (returns mock data)

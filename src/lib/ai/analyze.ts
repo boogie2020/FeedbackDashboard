@@ -71,8 +71,11 @@ function ratingToSentiment(rating: number): AnalysisOutput["sentiment"] {
   return "negative";
 }
 
-/** Heuristic analysis used while no LLM key is configured. */
-function heuristicAnalyze(input: AnalyzeInput): AnalysisOutput {
+/**
+ * Heuristic analysis used while no LLM key is configured. Exported (sync) so
+ * the one-off scraped-review ingestion can enrich raw reviews at module load.
+ */
+export function heuristicAnalyze(input: AnalyzeInput): AnalysisOutput {
   const topics = detectTopics(input.text);
   const departments = Array.from(
     new Set(topics.map((t) => departmentForTopic(t))),

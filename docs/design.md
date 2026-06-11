@@ -2,7 +2,7 @@
 
 ## 1. Product Goal
 
-Create a dashboard for hotel managers to monitor guest reviews and feedback across 4 properties, identify recurring issues, and convert review insights into prioritized improvement tasks.
+Create a dashboard for hospitality managers to monitor guest reviews and feedback across 6 properties (4 hotels + 2 restaurants), identify recurring issues, and convert review insights into prioritized improvement tasks.
 
 The dashboard should help managers answer:
 
@@ -10,46 +10,49 @@ The dashboard should help managers answer:
 - Which feedback topics are increasing or decreasing?
 - Which problems hurt ratings the most?
 - What should the team fix first?
-- How do the 4 hotels compare?
+- How do the 6 properties compare?
 - Which department should own each issue?
 
 ---
 
-## 2. Hotels in Scope
+## 2. Properties in Scope
 
-### 1. Gord Chiangmai
+> **Update (11 Jun 2026):** the portfolio is 6 first-class entities — 4 hotels
+> and 2 restaurants. The restaurants were previously modelled as extra review
+> sources under their sibling hotels; they are now standalone properties with
+> their own analytics, detail pages, and improvement tasks. The full, real
+> Google review URLs for all 6 are kept in the `ReviewTarget_*.txt` files at
+> the repository root and configured in `src/lib/hotels.ts`.
+
+### Hotels
+
+#### 1. Gord Chiangmai
 Review sources:
-- Google Travel hotel reviews
+- Google Travel hotel reviews (`ReviewTarget_GordChiangmai.txt`)
 - Google Search / Google Business reviews
-- Gord Chiangmai Kitchen reviews
 
-Provided source URLs:
-- `https://www.google.com/travel/search?q=Gord%20Chiangmai%20Hotel...&ap=ugEHcmV2aWV3cw`
-- `https://www.google.com/search?...q=Gord+Chiangmai+Kitchen...#lrd=0x30da3ba63ff79e75:0x30dcfa491702e6a1,1,,,,`
-
-### 2. Glyn Chiangmai
+#### 2. Glyn Chiangmai
 Review sources:
-- Google Travel hotel reviews
+- Google Travel hotel reviews (`ReviewTarget_GlynChiangmai.txt`)
 - Google Search / Google Business reviews
-- Glyn Chiangmai Thai Cuisine reviews
 
-Provided source URLs:
-- `https://www.google.com/travel/search?q=glyn%20chiangmai...&ap=ugEHcmV2aWV3cw`
-- `https://www.google.com/search?q=glyn+chiangmai+thai+cuisine...#mpd=~12360137413688472843/customers/reviews`
-
-### 3. Minime Hub
+#### 3. Minime Hub
 Review source:
-- Google Search / Google Business reviews
+- Google Search / Google Business reviews (`ReviewTarget_MinimeHub.txt`)
 
-Provided source URL:
-- `https://www.google.com/search?q=mini+me+hubs+chiang+mai...#mpd=~400003501028149937/customers/reviews`
-
-### 4. Minime Home
+#### 4. Minime Home
 Review source:
-- Google Search / Google Business reviews
+- Google Search / Google Business reviews (`ReviewTarget_MinimeHome.txt`)
 
-Provided source URL:
-- `https://www.google.com/search?q=mini+me+home...#mpd=~6106137595072343600/customers/reviews`
+### Restaurants
+
+#### 5. Gord Kitchen
+Review source:
+- Google Search / Google Business reviews (`ReviewTarget_GordKitchen.txt`)
+
+#### 6. Glyn Chiangmai Thai Cuisine
+Review source:
+- Google Search / Google Business reviews (`ReviewTarget_GlynChiangmaiThaiCusine.txt`)
 
 ---
 

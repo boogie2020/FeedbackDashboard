@@ -82,7 +82,7 @@ export default function OverviewPage() {
     <>
       <PageHeader
         title="Executive Overview"
-        description="Reputation health across all four Chiang Mai properties."
+        description="Reputation health across all six Chiang Mai properties — 4 hotels and 2 restaurants."
       />
 
       <FilterBar>
@@ -158,14 +158,14 @@ export default function OverviewPage() {
 
           {/* Comparison table */}
           <SectionCard
-            title="Cross-hotel comparison"
-            subtitle="How the four properties stack up in the selected window."
+            title="Cross-property comparison"
+            subtitle="How the six properties stack up in the selected window."
           >
             <div className="overflow-x-auto">
               <table className="w-full text-sm">
                 <thead>
                   <tr className="border-b border-border text-left text-xs text-muted">
-                    <th className="py-2 pr-3 font-medium">Hotel</th>
+                    <th className="py-2 pr-3 font-medium">Property</th>
                     <th className="py-2 pr-3 text-right font-medium">Avg Rating</th>
                     <th className="py-2 pr-3 text-right font-medium">Reviews</th>
                     <th className="py-2 pr-3 text-right font-medium">Positive</th>

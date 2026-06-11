@@ -24,6 +24,7 @@ async function main() {
       create: {
         id: h.id,
         name: h.name,
+        entityType: h.entityType,
         brandGroup: h.brandGroup,
         location: h.location,
         active: h.active,

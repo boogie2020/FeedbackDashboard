@@ -7,7 +7,7 @@ export const CHART_COLORS = {
   brand: "#0f7268",
   grid: "#e7e3dc",
   axis: "#8a93a1",
-  series: ["#0f7268", "#c47d12", "#2563eb", "#9333ea"],
+  series: ["#0f7268", "#c47d12", "#2563eb", "#9333ea", "#d8453c", "#0891b2"],
 };
 
 export const chartAxisProps = {

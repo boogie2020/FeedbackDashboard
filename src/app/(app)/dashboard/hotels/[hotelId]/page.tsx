@@ -54,7 +54,7 @@ export default async function HotelDetailPage({
     <>
       <PageHeader
         title={hotel.name}
-        description={`${hotel.location ?? "Chiang Mai"} · ${reviews.length} reviews from ${sources.length} sources`}
+        description={`${hotel.entityType === "restaurant" ? "Restaurant" : "Hotel"} · ${hotel.location ?? "Chiang Mai"} · ${reviews.length} reviews from ${sources.length} source${sources.length === 1 ? "" : "s"}`}
         actions={
           <Link
             href="/dashboard"

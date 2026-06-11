@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { HOTELS } from "@/lib/hotels";
+import { HOTEL_PROPERTIES, RESTAURANT_PROPERTIES } from "@/lib/hotels";
 
 interface NavItem {
   href: string;
@@ -55,9 +55,9 @@ export function Sidebar() {
         ))}
 
         <p className="px-3 pt-5 pb-1 text-[11px] font-semibold tracking-wide text-faint uppercase">
-          Properties
+          Hotels
         </p>
-        {HOTELS.map((hotel) => {
+        {HOTEL_PROPERTIES.map((hotel) => {
           const href = `/dashboard/hotels/${hotel.id}`;
           return (
             <Link key={hotel.id} href={href} className={linkClass(pathname === href)}>
@@ -65,6 +65,21 @@ export function Sidebar() {
                 ◇
               </span>
               {hotel.name}
+            </Link>
+          );
+        })}
+
+        <p className="px-3 pt-5 pb-1 text-[11px] font-semibold tracking-wide text-faint uppercase">
+          Restaurants
+        </p>
+        {RESTAURANT_PROPERTIES.map((r) => {
+          const href = `/dashboard/hotels/${r.id}`;
+          return (
+            <Link key={r.id} href={href} className={linkClass(pathname === href)}>
+              <span className="w-4 text-center text-base" aria-hidden>
+                ◆
+              </span>
+              {r.name === "Glyn Chiangmai Thai Cuisine" ? "Glyn Thai Cuisine" : r.name}
             </Link>
           );
         })}

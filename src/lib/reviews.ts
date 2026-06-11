@@ -1,7 +1,8 @@
 import type { Review } from "./types";
+import { SCRAPED_REVIEWS } from "./reviews-scraped";
 
 /**
- * Mock review corpus (44 reviews) spanning the 4 hotels, multiple sources, and
+ * Mock review corpus spanning the 6 properties, multiple sources, and
  * Thai / English / Chinese guests. Dates are spread across Feb–Jun 2026 so the
  * date-range filters (7d / 30d / 90d / YTD) produce meaningfully different
  * slices. "Today" in the prototype is 2026-06-11.
@@ -10,7 +11,7 @@ import type { Review } from "./types";
  * departments, urgency, summary, suggested response) standing in for what the
  * AI analysis service will produce in a later milestone.
  */
-export const REVIEWS: Review[] = [
+const MOCK_REVIEWS: Review[] = [
   // ───────────────────────── Gord Chiangmai ─────────────────────────
   {
     id: "r001",
@@ -83,8 +84,8 @@ export const REVIEWS: Review[] = [
   },
   {
     id: "r004",
-    hotelId: "gord-chiangmai",
-    sourceId: "gord-kitchen",
+    hotelId: "gord-kitchen",
+    sourceId: "gordkitchen-google-business",
     sourceType: "google_business",
     reviewerName: "Mei L.",
     rating: 4,
@@ -187,8 +188,8 @@ export const REVIEWS: Review[] = [
   },
   {
     id: "r009",
-    hotelId: "gord-chiangmai",
-    sourceId: "gord-kitchen",
+    hotelId: "gord-kitchen",
+    sourceId: "gordkitchen-google-business",
     sourceType: "google_business",
     reviewerName: "Clara M.",
     rating: 5,
@@ -295,8 +296,8 @@ export const REVIEWS: Review[] = [
   },
   {
     id: "r014",
-    hotelId: "glyn-chiangmai",
-    sourceId: "glyn-thai-cuisine",
+    hotelId: "glyn-thai-cuisine",
+    sourceId: "glynthai-google-business",
     sourceType: "google_business",
     reviewerName: "Wei C.",
     rating: 4,
@@ -948,4 +949,95 @@ export const REVIEWS: Review[] = [
       summary: "Near-hour check-in wait and a damp-smelling room at a premium price.",
     },
   },
+
+  // ───────────────────── Restaurant entities ─────────────────────
+  {
+    id: "r045",
+    hotelId: "gord-kitchen",
+    sourceId: "gordkitchen-google-business",
+    sourceType: "google_business",
+    reviewerName: "จิราพร น.",
+    rating: 5,
+    language: "th",
+    text: "บรันช์ในสวนบรรยากาศดีมาก อาหารอร่อย กาแฟเข้มกำลังดี พนักงานน่ารัก เหมาะมานั่งชิลวันหยุด",
+    translatedText:
+      "Brunch in the garden has a wonderful atmosphere. Tasty food, coffee just strong enough, lovely staff. Great for a relaxed weekend.",
+    reviewDate: "2026-06-06",
+    scrapedAt: "2026-06-11",
+    analysis: {
+      sentiment: "positive",
+      sentimentScore: 0.88,
+      topics: ["restaurant_food", "design_atmosphere", "staff_friendliness"],
+      departments: ["Food & Beverage"],
+      urgency: "low",
+      summary: "Loved the garden brunch atmosphere, food, coffee, and staff.",
+    },
+  },
+  {
+    id: "r046",
+    hotelId: "gord-kitchen",
+    sourceId: "gordkitchen-google-business",
+    sourceType: "google_business",
+    reviewerName: "Ryan S.",
+    rating: 3,
+    language: "en",
+    text: "Beautiful garden setting and the food was good, but service was slow when it got busy — waited 35 minutes for mains and they forgot one dish.",
+    reviewDate: "2026-05-26",
+    scrapedAt: "2026-06-11",
+    analysis: {
+      sentiment: "mixed",
+      sentimentScore: -0.1,
+      topics: ["restaurant_food", "design_atmosphere", "staff_friendliness"],
+      departments: ["Food & Beverage"],
+      urgency: "high",
+      summary: "Good food and setting, but slow service and a forgotten dish at peak time.",
+      suggestedResponse:
+        "Thank you for the lovely words about our garden — and our apologies for the slow service on a busy day. We're adjusting weekend staffing so waits like this don't happen again.",
+    },
+  },
+  {
+    id: "r047",
+    hotelId: "glyn-thai-cuisine",
+    sourceId: "glynthai-google-business",
+    sourceType: "google_business",
+    reviewerName: "สมหญิง ว.",
+    rating: 5,
+    language: "th",
+    text: "อาหารไทยรสชาติต้นตำรับ ข้าวซอยอร่อยมาก ร้านตกแต่งสวยถ่ายรูปได้ทุกมุม ราคาสมเหตุสมผล",
+    translatedText:
+      "Authentic Thai flavours — the khao soi is excellent. Beautifully decorated, photogenic from every angle, reasonable prices.",
+    reviewDate: "2026-06-04",
+    scrapedAt: "2026-06-11",
+    analysis: {
+      sentiment: "positive",
+      sentimentScore: 0.9,
+      topics: ["restaurant_food", "design_atmosphere", "value_for_money"],
+      departments: ["Food & Beverage"],
+      urgency: "low",
+      summary: "Authentic Thai food, photogenic decor, fair prices.",
+    },
+  },
+  {
+    id: "r048",
+    hotelId: "glyn-thai-cuisine",
+    sourceId: "glynthai-google-business",
+    sourceType: "google_business",
+    reviewerName: "Mark T.",
+    rating: 4,
+    language: "en",
+    text: "Charming local-style brunch spot. Portions are a little small for the price, but everything we tried was fresh and flavourful.",
+    reviewDate: "2026-05-17",
+    scrapedAt: "2026-06-11",
+    analysis: {
+      sentiment: "mixed",
+      sentimentScore: 0.4,
+      topics: ["restaurant_food", "value_for_money"],
+      departments: ["Food & Beverage"],
+      urgency: "medium",
+      summary: "Fresh, flavourful food; portions feel small for the price.",
+    },
+  },
 ];
+
+/** Full corpus = mock reviews + the one-round real scraped reviews. */
+export const REVIEWS: Review[] = [...MOCK_REVIEWS, ...SCRAPED_REVIEWS];

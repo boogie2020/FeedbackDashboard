@@ -66,6 +66,7 @@ export function ReviewCard({ review }: { review: Review }) {
       <div className="mt-3 flex flex-wrap items-center gap-1.5">
         <SentimentBadge sentiment={review.analysis.sentiment} />
         <UrgencyBadge urgency={review.analysis.urgency} />
+        {review.isScraped && <Badge tone="info">● Real review</Badge>}
         <Badge tone="neutral">{LANGUAGE_LABELS[review.language]}</Badge>
         {review.hasImage && <Badge tone="neutral">📷 Photo</Badge>}
         {review.analysis.topics.slice(0, 4).map((t) => (

@@ -10,16 +10,26 @@ Primary users are hotel owners, property managers, department heads, and reputat
 
 ---
 
-## 2. Hotels and Review Sources
+## 2. Properties and Review Sources
 
-The system should support these 4 hotels initially:
+> **Update (11 Jun 2026):** the system supports 6 properties — 4 hotels and
+> 2 restaurants — each as a first-class entity with `entityType: "hotel" |
+> "restaurant"`. Real Google review URLs are in the repo-root
+> `ReviewTarget_*.txt` files.
+
+Hotels:
 
 1. Gord Chiangmai
 2. Glyn Chiangmai
 3. Minime Hub
 4. Minime Home
 
-Each hotel may have multiple Google review sources, including hotel listings and restaurant / kitchen listings.
+Restaurants:
+
+5. Gord Kitchen
+6. Glyn Chiangmai Thai Cuisine
+
+Each property may have multiple Google review sources (hotel listings, search/business listings).
 
 ### Source Configuration Model
 
