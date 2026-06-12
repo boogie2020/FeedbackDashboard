@@ -82,8 +82,8 @@ src/
   lib/
     types.ts          # domain types
     hotels.ts         # 6 properties (4 hotels + 2 restaurants) + review sources
-    reviews.ts        # 48 mock reviews (Thai / English / Chinese) with analysis
-    reviews-scraped.ts# one-round real reviews pulled from the Google listings
+    reviews.ts        # mock reviews (Thai / English / Chinese) with analysis
+    reviews-scraped.ts# 36 REAL reviews pulled once from the Google listings (2026-06-12)
     tasks.ts          # derived improvement tasks
     analytics.ts      # filtering, aggregation, trends, priority scoring
     scraper/          # ReviewScraper abstraction (returns mock data)

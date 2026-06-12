@@ -122,9 +122,8 @@ export const REVIEW_SOURCES: ReviewSource[] = [
     sourceType: "google_business",
     url: "https://www.google.com/search?q=mini+me+hubs+chiang+mai&newwindow=1&hl=th&authuser=0#mpd=~400003501028149937/customers/reviews",
     enabled: true,
-    lastScrapedAt: "2026-06-09T03:10:00.000Z",
-    scrapeStatus: "failed",
-    scrapeError: "Request blocked (HTTP 429). Showing last successful snapshot.",
+    lastScrapedAt: "2026-06-12T00:00:00.000Z",
+    scrapeStatus: "success",
   },
 
   // ── Minime Home (hotel) ──
@@ -147,9 +146,8 @@ export const REVIEW_SOURCES: ReviewSource[] = [
     sourceType: "google_business",
     url: "https://www.google.com/search?sca_esv=4c68d80214e2d80a&rlz=1C1ZKTG_enTH951TH1036&cs=0&output=search&kgmid=/g/11rcv6d8r6&q=Gord+Chiangmai+Kitchen+%E0%B8%84%E0%B8%A3%E0%B8%B1%E0%B8%A7%E0%B8%81%E0%B8%AD%E0%B8%94%E0%B9%80%E0%B8%8A%E0%B8%B5%E0%B8%A2%E0%B8%87%E0%B9%83%E0%B8%AB%E0%B8%A1%E0%B9%88+-+Breakfast,+Brunch+%26+Lunch+in+the+garden&shem=rimspwouohc&shndl=30&source=sh/x/loc/uni/m1/1&kgs=bc26f2295cb1d6a9&utm_source=rimspwouohc,sh/x/loc/uni/m1/1#lrd=0x30da3ba63ff79e75:0x30dcfa491702e6a1,1",
     enabled: true,
-    lastScrapedAt: "2026-06-10T19:40:00.000Z",
-    scrapeStatus: "partial",
-    scrapeError: "12 of 18 review pages parsed before layout change detected.",
+    lastScrapedAt: "2026-06-12T00:00:00.000Z",
+    scrapeStatus: "success",
   },
 
   // ── Glyn Chiangmai Thai Cuisine (restaurant) ──
@@ -160,8 +158,8 @@ export const REVIEW_SOURCES: ReviewSource[] = [
     sourceType: "google_business",
     url: "https://www.google.com/search?q=glyn+chiangmai+thai+cuisine+%E0%B8%81%E0%B8%A5%E0%B8%B4%E0%B9%88%E0%B8%99%E0%B9%80%E0%B8%8A%E0%B8%B5%E0%B8%A2%E0%B8%87%E0%B9%83%E0%B8%AB%E0%B8%A1%E0%B9%88%E0%B9%84%E0%B8%97%E0%B8%A2%E0%B8%84%E0%B8%B9%E0%B8%8B%E0%B8%B5%E0%B8%99+%E2%80%93+breakfast%2C+brunch+%26+lunch+with+local+charm&newwindow=1&hl=th&authuser=0",
     enabled: true,
-    lastScrapedAt: "2026-05-28T08:00:00.000Z",
-    scrapeStatus: "idle",
+    lastScrapedAt: "2026-06-12T00:00:00.000Z",
+    scrapeStatus: "success",
   },
 ];
 

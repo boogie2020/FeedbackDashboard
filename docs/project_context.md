@@ -62,6 +62,13 @@ Example:
 
 ## 3. Important Data Collection Notes
 
+> **Note (12 Jun 2026):** at the owner's request, a single manual, read-only
+> pull of real Google reviews was performed through the owner's own browser
+> session to preview real data (36 reviews across the 6 properties, stored in
+> `src/lib/reviews-scraped.ts` and badged "Real review" in the UI). This was a
+> one-off preview, **not** an automated scraper. Ongoing collection must still
+> follow the recommended approach below.
+
 Google review scraping may be limited by technical, legal, and reliability constraints. Before production use, confirm the allowed collection method.
 
 Recommended approach order:
