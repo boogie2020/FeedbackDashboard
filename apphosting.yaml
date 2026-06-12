@@ -1,0 +1,30 @@
+# Firebase App Hosting configuration.
+# https://firebase.google.com/docs/app-hosting/configure
+#
+# Runtime settings for the Cloud Run service that serves the Next.js app
+# (SSR, API routes and the auth middleware all run here).
+
+runConfig:
+  cpu: 1
+  memoryMiB: 512
+  minInstances: 0
+  maxInstances: 2
+  concurrency: 80
+
+# Runtime environment variables for the login gate.
+# NOTE: AUTH_PASSWORD / AUTH_SECRET are inlined here for this prototype's shared
+# test account. For anything beyond a prototype, move them to Cloud Secret
+# Manager:  firebase apphosting:secrets:set AUTH_SECRET
+env:
+  - variable: AUTH_USERNAME
+    value: yamandoh
+    availability:
+      - RUNTIME
+  - variable: AUTH_PASSWORD
+    value: "280923"
+    availability:
+      - RUNTIME
+  - variable: AUTH_SECRET
+    value: e0a0fdd00f879484af642ac2a0629c643f3b0c5f9ac461282d2e12d2d0b377ae
+    availability:
+      - RUNTIME
