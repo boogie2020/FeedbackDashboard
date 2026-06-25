@@ -42,8 +42,7 @@ module yet) because it now displays real review data. Credentials come from
 `AUTH_USERNAME` / `AUTH_PASSWORD` (see `.env.example`), defaulting to the shared
 test account if unset:
 
-- **Username:** `yamandoh`
-- **Password:** `280923`
+
 
 A successful login sets an HMAC-signed, httpOnly session cookie (8-hour expiry);
 [`src/middleware.ts`](src/middleware.ts) redirects all unauthenticated requests
