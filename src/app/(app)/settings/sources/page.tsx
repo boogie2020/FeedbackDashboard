@@ -30,9 +30,18 @@ function statusBadge(status: ScrapeStatus | undefined, refreshing: boolean) {
   }
 }
 
+/** What the last refresh of a source actually pulled, for the results line. */
+interface RefreshOutcome {
+  providerLabel: string;
+  fetched: number;
+  added: number;
+  duplicates: number;
+}
+
 export default function SourcesPage() {
   const [sources, setSources] = useState<ReviewSource[]>(REVIEW_SOURCES);
   const [refreshing, setRefreshing] = useState<Set<string>>(new Set());
+  const [outcomes, setOutcomes] = useState<Record<string, RefreshOutcome>>({});
 
   const toggleEnabled = (id: string) =>
     setSources((prev) =>
@@ -42,19 +51,35 @@ export default function SourcesPage() {
   const refresh = async (id: string) => {
     setRefreshing((prev) => new Set(prev).add(id));
     try {
-      // Calls the (mock) scrape endpoint. In this milestone it returns canned data.
+      // Pulls via the official Google APIs when credentials are configured,
+      // otherwise the endpoint falls back to mock data.
       const res = await fetch(`/api/sources/${id}/scrape`, { method: "POST" });
-      const data = (await res.json().catch(() => ({}))) as Partial<ReviewSource> & {
-        scrapeStatus?: ScrapeStatus;
+      const data = (await res.json().catch(() => ({}))) as {
+        status?: ScrapeStatus;
+        error?: string;
+        providerLabel?: string;
+        fetched?: number;
+        added?: number;
+        duplicates?: number;
+        scrapedAt?: string;
       };
+      setOutcomes((prev) => ({
+        ...prev,
+        [id]: {
+          providerLabel: data.providerLabel ?? "Unknown provider",
+          fetched: data.fetched ?? 0,
+          added: data.added ?? 0,
+          duplicates: data.duplicates ?? 0,
+        },
+      }));
       setSources((prev) =>
         prev.map((s) =>
           s.id === id
             ? {
                 ...s,
-                lastScrapedAt: new Date().toISOString(),
-                scrapeStatus: data.scrapeStatus ?? "success",
-                scrapeError: data.scrapeStatus === "failed" ? data.scrapeError : undefined,
+                lastScrapedAt: data.scrapedAt ?? new Date().toISOString(),
+                scrapeStatus: data.status ?? "failed",
+                scrapeError: data.status === "failed" ? data.error : undefined,
               }
             : s,
         ),
@@ -80,12 +105,14 @@ export default function SourcesPage() {
     <>
       <PageHeader
         title="Review Sources"
-        description="Configure where guest reviews are collected from. Scraping returns mock data in this prototype."
+        description="Configure where guest reviews are collected from. Refresh pulls from the official Google APIs."
       />
 
-      <div className="rounded-[var(--radius-card)] border border-warning/40 bg-warning-soft px-4 py-3 text-sm text-warning">
-        ⚠️ Production scraping must comply with each source&apos;s terms. Prefer official
-        APIs or approved providers; the buttons below call a stubbed endpoint.
+      <div className="rounded-[var(--radius-card)] border border-border bg-surface-muted px-4 py-3 text-sm text-muted">
+        Sources with a Place ID pull through the <strong>Business Profile API</strong> (full
+        history, owner replies) when OAuth credentials are configured, otherwise the{" "}
+        <strong>Places API</strong> (max 5 reviews). With neither configured, Refresh returns
+        mock data. See <code>docs/google-reviews-api.md</code>.
       </div>
 
       {HOTELS.map((hotel) => {
@@ -124,6 +151,12 @@ export default function SourcesPage() {
                           </a>
                           {s.scrapeError && !isRefreshing && (
                             <p className="mt-1 text-xs text-negative">{s.scrapeError}</p>
+                          )}
+                          {outcomes[s.id] && !isRefreshing && !s.scrapeError && (
+                            <p className="mt-1 text-xs text-muted">
+                              {outcomes[s.id].providerLabel} · {outcomes[s.id].fetched} fetched,{" "}
+                              {outcomes[s.id].added} new, {outcomes[s.id].duplicates} duplicate
+                            </p>
                           )}
                         </td>
                         <td className="py-3 pr-3 text-muted">{SOURCE_TYPE_LABEL[s.sourceType]}</td>

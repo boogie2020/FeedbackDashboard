@@ -156,6 +156,7 @@ export const REVIEW_SOURCES: ReviewSource[] = [
     hotelId: "glyn-thai-cuisine",
     name: "Glyn Chiangmai Thai Cuisine — Google Business",
     sourceType: "google_business",
+    placeId: "ChIJa-Rb21U72jAR5o4fkgSYZTc",
     url: "https://www.google.com/search?q=glyn+chiangmai+thai+cuisine+%E0%B8%81%E0%B8%A5%E0%B8%B4%E0%B9%88%E0%B8%99%E0%B9%80%E0%B8%8A%E0%B8%B5%E0%B8%A2%E0%B8%87%E0%B9%83%E0%B8%AB%E0%B8%A1%E0%B9%88%E0%B9%84%E0%B8%97%E0%B8%A2%E0%B8%84%E0%B8%B9%E0%B8%8B%E0%B8%B5%E0%B8%99+%E2%80%93+breakfast%2C+brunch+%26+lunch+with+local+charm&newwindow=1&hl=th&authuser=0",
     enabled: true,
     lastScrapedAt: "2026-06-12T00:00:00.000Z",

@@ -5,11 +5,10 @@
  * Each source type implements the same `ReviewScraper` interface, so parsers can
  * be swapped without touching dashboard or analytics code.
  *
- * ⚠️ Production note: scraping Google (or any provider) must comply with that
- * source's Terms of Service and anti-bot rules. Prefer official APIs or approved
- * third-party review providers. These implementations return MOCK data only and
- * are safe to run anywhere; the real parsers (e.g. Playwright-based) should be
- * dropped in behind this same interface in a later milestone.
+ * The implementations in THIS file return MOCK data only and exist as the
+ * offline fallback for local dev. Real ingestion now goes through the official
+ * Google APIs in `src/lib/ingest`, which implement the same `ReviewScraper`
+ * interface — call `getReviewProvider(source)` from there, not `getScraper`.
  */
 import type { Review, ReviewSource, SourceType } from "../types";
 import { REVIEWS } from "../reviews";
@@ -19,6 +18,8 @@ export interface ScrapedReview {
   reviewerName: string;
   rating: number;
   text: string;
+  /** English rendering when `text` is in another language. */
+  translatedText?: string;
   language?: string;
   reviewDate?: string;
   managerResponse?: string;

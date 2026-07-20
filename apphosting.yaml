@@ -28,3 +28,21 @@ env:
     value: e0a0fdd00f879484af642ac2a0629c643f3b0c5f9ac461282d2e12d2d0b377ae
     availability:
       - RUNTIME
+# Google review ingestion (docs/google-reviews-api.md). These are real secrets —
+# create them with `firebase apphosting:secrets:set NAME`, then uncomment.
+#  - variable: GOOGLE_PLACES_API_KEY
+#    secret: GOOGLE_PLACES_API_KEY
+#    availability:
+#      - RUNTIME
+#  - variable: GOOGLE_GBP_CLIENT_ID
+#    value: "....apps.googleusercontent.com"
+#    availability:
+#      - RUNTIME
+#  - variable: GOOGLE_GBP_CLIENT_SECRET
+#    secret: GOOGLE_GBP_CLIENT_SECRET
+#    availability:
+#      - RUNTIME
+#  - variable: GOOGLE_GBP_REFRESH_TOKEN
+#    secret: GOOGLE_GBP_REFRESH_TOKEN
+#    availability:
+#      - RUNTIME

@@ -89,6 +89,15 @@ export interface ReviewSource {
   name: string;
   sourceType: SourceType;
   url: string;
+  /**
+   * Google Place ID (`ChIJ...`). Drives both official providers: the Places API
+   * queries it directly, and the Business Profile provider uses it to look up
+   * the matching GBP location. See src/lib/ingest.
+   */
+  placeId?: string;
+  /** Optional GBP overrides; skip the Place ID lookup when both are known. */
+  googleAccountId?: string;
+  googleLocationId?: string;
   enabled: boolean;
   lastScrapedAt?: string; // ISO date
   scrapeStatus?: ScrapeStatus;
