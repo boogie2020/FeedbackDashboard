@@ -56,8 +56,15 @@ export default function TasksPage() {
       >
         {tasks.length === 0 ? (
           <EmptyState
-            title="No tasks match"
-            message="No improvement tasks match the selected filters."
+            title={IMPROVEMENT_TASKS.length === 0 ? "No issues to act on" : "No tasks match"}
+            message={
+              // Tasks are derived from negative/mixed reviews, so an empty list
+              // with no filters applied means the corpus contains no complaints
+              // — not that the filters excluded everything.
+              IMPROVEMENT_TASKS.length === 0
+                ? "Tasks are generated from negative and mixed reviews. Every review collected so far is positive, so there is nothing to action yet."
+                : "No improvement tasks match the selected filters."
+            }
             icon="✅"
           />
         ) : (

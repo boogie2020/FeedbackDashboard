@@ -36,7 +36,10 @@ import type { DateRangeKey, HotelId, Review } from "@/lib/types";
 
 export default function OverviewPage() {
   const [hotelId, setHotelId] = useState<HotelId | "all">("all");
-  const [range, setRange] = useState<DateRangeKey>("90d");
+  // All-time by default: the real corpus is sparse and skews older (34 of 36
+  // reviews are more than 90 days old), so a 90d default renders a near-empty
+  // overview. Matches the topics page.
+  const [range, setRange] = useState<DateRangeKey>("all");
   const [sourceType, setSourceType] = useState<Review["sourceType"] | "all">("all");
 
   // KPIs: scoped by hotel + range + source.

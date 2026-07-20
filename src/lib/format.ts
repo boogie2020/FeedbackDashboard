@@ -11,16 +11,26 @@ export function formatDate(iso: string): string {
   });
 }
 
-/** Relative-ish label, e.g. "today", "3 days ago", "2 weeks ago". */
+/** "1 week ago" / "3 weeks ago" — pluralise only when the count isn't 1. */
+function ago(count: number, unit: string): string {
+  return `${count} ${unit}${count === 1 ? "" : "s"} ago`;
+}
+
+/** Relative-ish label, e.g. "today", "3 days ago", "1 week ago". */
 export function relativeDate(iso: string, now: Date = TODAY): string {
   const d = new Date(iso);
-  const days = Math.round((now.getTime() - d.getTime()) / 86_400_000);
+  // Floor, not round: `now` carries a time-of-day but review dates are midnight,
+  // so rounding would report a same-day review as "yesterday".
+  const days = Math.floor((now.getTime() - d.getTime()) / 86_400_000);
   if (days <= 0) return "today";
   if (days === 1) return "yesterday";
-  if (days < 7) return `${days} days ago`;
-  if (days < 30) return `${Math.round(days / 7)} weeks ago`;
-  if (days < 365) return `${Math.round(days / 30)} months ago`;
-  return `${Math.round(days / 365)} years ago`;
+  if (days < 7) return ago(days, "day");
+  if (days < 30) return ago(Math.round(days / 7), "week");
+  // Roll up to years once the month count would round to 12, so a review just
+  // under a year old reads "1 year ago" rather than "12 months ago".
+  const months = Math.round(days / 30);
+  if (months < 12) return ago(months, "month");
+  return ago(Math.max(1, Math.round(days / 365)), "year");
 }
 
 export function formatPct(value: number, digits = 0): string {
