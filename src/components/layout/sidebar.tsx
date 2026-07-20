@@ -99,7 +99,7 @@ export function Sidebar() {
       </nav>
 
       <div className="border-t border-border px-5 py-4 text-xs text-faint">
-        Prototype · mock data
+        Prototype · real reviews
       </div>
     </aside>
   );

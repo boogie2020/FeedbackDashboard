@@ -45,17 +45,21 @@ const PROPERTIES = [
     query: "Glyn Chiangmai, Chiang Mai, Thailand",
     cid: "17982095509524739455",
   },
+  // The Minime URLs carry a `#mpd=~<id>` fragment, which is a Business Profile
+  // management ID — NOT a CID. Treating it as one produced false mismatches, so
+  // there is no CID to verify against; both were confirmed by hand instead
+  // (each name returns exactly one Chiang Mai result, on the same soi as Gord).
   {
     hotelId: "minime-hub",
     sourceId: "minimehub-google-business",
     query: "Mini Me Hub, Chiang Mai, Thailand",
-    cid: "400003501028149937",
+    cid: null,
   },
   {
     hotelId: "minime-home",
     sourceId: "minimehome-google-business",
     query: "Mini Me Home, Chiang Mai, Thailand",
-    cid: "6106137595072343600",
+    cid: null,
   },
   {
     hotelId: "gord-kitchen",
